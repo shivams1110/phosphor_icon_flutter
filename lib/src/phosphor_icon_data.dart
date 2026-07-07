@@ -1,25 +1,28 @@
-library phosphor_flutter;
-
 import 'package:flutter/widgets.dart';
 
-class PhosphorIconData extends IconData {
-  const PhosphorIconData(int codePoint, String style)
-      : super(
-          codePoint,
-          fontFamily: 'Phosphor$style',
-          fontPackage: 'phosphor_flutter',
-          matchTextDirection: true,
-        );
+/// A description of a Phosphor icon, wrapping the underlying [IconData].
+///
+/// Flutter 3.44 marked [IconData] as `final`, so it can no longer be
+/// subclassed. Phosphor icons therefore hold a const [IconData] built with
+/// literal code points in the generated icon classes, which keeps icon-font
+/// tree-shaking working.
+///
+/// Pass [iconData] to a [PhosphorIcon] (recommended) or to the native [Icon]
+/// widget.
+@immutable
+class PhosphorIconData {
+  const PhosphorIconData(this.iconData);
+
+  /// The underlying Flutter [IconData] for this Phosphor icon.
+  final IconData iconData;
 }
 
 class PhosphorFlatIconData extends PhosphorIconData {
-  const PhosphorFlatIconData(int codePoint, String style)
-      : super(codePoint, style);
+  const PhosphorFlatIconData(super.iconData);
 }
 
 class PhosphorDuotoneIconData extends PhosphorIconData {
-  const PhosphorDuotoneIconData(int codePoint, this.secondary)
-      : super(codePoint, 'Duotone');
+  const PhosphorDuotoneIconData(super.iconData, this.secondary);
 
   final PhosphorIconData secondary;
 }

@@ -1,51 +1,40 @@
-library phosphor_flutter;
-
 import 'package:flutter/material.dart';
 import 'package:phosphor_flutter/phosphor_flutter.dart';
 
 class PhosphorIcon extends Icon {
-  const PhosphorIcon(
-    IconData icon, {
-    Key? key,
-    double? size,
-    double? fill,
-    double? weight,
-    double? grade,
-    double? opticalSize,
-    Color? color,
-    List<Shadow>? shadows,
-    String? semanticLabel,
-    TextDirection? textDirection,
+  PhosphorIcon(
+    this.phosphorIcon, {
+    super.key,
+    super.size,
+    super.fill,
+    super.weight,
+    super.grade,
+    super.opticalSize,
+    super.color,
+    super.shadows,
+    super.semanticLabel,
+    super.textDirection,
     this.duotoneSecondaryOpacity = 0.20,
     this.duotoneSecondaryColor,
-  }) : super(
-          icon,
-          color: color,
-          fill: fill,
-          grade: grade,
-          key: key,
-          opticalSize: opticalSize,
-          semanticLabel: semanticLabel,
-          shadows: shadows,
-          size: size,
-          textDirection: textDirection,
-          weight: weight,
-        );
+  }) : super(phosphorIcon.iconData);
+
+  /// The Phosphor icon to render.
+  final PhosphorIconData phosphorIcon;
 
   final double duotoneSecondaryOpacity;
   final Color? duotoneSecondaryColor;
 
   @override
   Widget build(BuildContext context) {
-    if (icon is PhosphorDuotoneIconData) {
-      final duotoneIcon = icon as PhosphorDuotoneIconData;
+    final phosphorIcon = this.phosphorIcon;
+    if (phosphorIcon is PhosphorDuotoneIconData) {
       return Stack(
         alignment: Alignment.center,
         children: [
           Opacity(
             opacity: duotoneSecondaryOpacity,
             child: Icon(
-              duotoneIcon.secondary,
+              phosphorIcon.secondary.iconData,
               key: key,
               size: size,
               fill: fill,

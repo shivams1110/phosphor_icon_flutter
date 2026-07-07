@@ -170,18 +170,26 @@ Field buildFieldIconByStyle(dynamic icon, {required StyleFileData style}) {
 
   late Code codeStatement;
 
+  // IconData is `final` since Flutter 3.44 and must be built with const
+  // literal code points at the call site for icon-font tree-shaking to work,
+  // so each icon embeds a const IconData directly.
+  String iconData(String hexCode, String family) =>
+      "IconData($hexCode, fontFamily: 'Phosphor$family', "
+      "fontPackage: 'phosphor_flutter', matchTextDirection: true)";
+
   if (style == StyleFileData.duotone && properties['codes'] != null) {
     final graphCodes = (properties['codes'] as List).cast<int>();
     final backgroundHexCode = '0x' + graphCodes.first.toRadixString(16);
     final foregroundHexCode = '0x' + graphCodes.last.toRadixString(16);
     codeStatement = Code(
-      "PhosphorDuotoneIconData($foregroundHexCode, PhosphorIconData($backgroundHexCode, 'Duotone'),)",
+      "PhosphorDuotoneIconData(${iconData(foregroundHexCode, 'Duotone')}, "
+      "PhosphorIconData(${iconData(backgroundHexCode, 'Duotone')}),)",
     );
   } else {
     final graphCode = properties['code'] as int;
     final hexCode = '0x' + graphCode.toRadixString(16);
     codeStatement = Code(
-      "PhosphorFlatIconData($hexCode, '${style.styleName.capitalize()}')",
+      "PhosphorFlatIconData(${iconData(hexCode, style.styleName.capitalize())})",
     );
   }
 
