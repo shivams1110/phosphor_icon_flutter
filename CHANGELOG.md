@@ -1,5 +1,21 @@
 # CHANGELOG
 
+## [3.0.0] - 2026/07/07
+
+### Breaking
+
+- Flutter 3.44 marked `IconData` as `final`, so it can no longer be subclassed.
+  `PhosphorIconData` no longer extends `IconData`; it now wraps a const
+  `IconData` exposed via `.iconData`. Icon-font tree-shaking is preserved.
+- To use the native `Icon()` widget, pass `.iconData`, e.g.
+  `Icon(PhosphorIconsRegular.pencil.iconData)`. The custom `PhosphorIcon`
+  widget is unchanged: `PhosphorIcon(PhosphorIconsRegular.pencil)`.
+
+### Maintenance
+
+- Raised minimum environment to Dart `>=3.4.0` / Flutter `>=3.22.0`.
+- Bumped `flutter_lints` to `^6.0.0` and added a root `analysis_options.yaml`.
+
 ## [2.1.0] - 2024/05/10
 
 ### New icons

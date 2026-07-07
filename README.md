@@ -105,13 +105,14 @@ you can even make the opacity 100% to have a real duocolor icon.
 
 ### Flutter `Icon` Widget
 
-You can use the native flutter `Icon()` widget passing any `PhosphorIcon` value
-like any Material Icon
+You can use the native flutter `Icon()` widget by passing the `.iconData` of any
+Phosphor icon.
 
-> NOTE: Due some limitations with the flutter `Icon` widget when you pass a duotone
-> icon it will render it as a simple icon, for this case prefer to use our
-> custom `PhosphorIcon` widget that works the same as `Icon` but support our
-> duotone style
+> NOTE: Since Flutter 3.44 `IconData` is `final` and can no longer be subclassed,
+> so a Phosphor icon is no longer an `IconData` itself — access the underlying
+> `IconData` via `.iconData`. Due to limitations with the flutter `Icon` widget,
+> duotone icons render as simple icons; for that case prefer our custom
+> `PhosphorIcon` widget which supports the duotone style.
 
 ```dart
 // With Material Icons
@@ -121,7 +122,7 @@ Icon(
 
 // With Phosphor Icons
 Icon(
-  PhosphorIconsRegular.pencil, // Pencil Icon
+  PhosphorIconsRegular.pencil.iconData, // Pencil Icon
 ),
 ```
 
